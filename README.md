@@ -12,7 +12,7 @@ Entry for [The Funniest Deadline Excuse](https://make.fun/c/u-eager-stork-81-964
 
 > I didn't miss the deadline — I outsourced it to Future Me, and Future Me just filed for bankruptcy.
 
-One line, 99 characters — inside the 120-character gate.
+One line, 99 characters — inside the 120-character gate. 
 
 ## How it works
 
