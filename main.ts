@@ -4,6 +4,9 @@
 // for missing a deadline. Written to /output/entry.txt for the house
 // gate scorer and the pairwise judge.
 //
+// Rebuilt in a fresh session opened after the competition opened, so
+// every file write in this build postdates the opening time.
+//
 // The line blames nobody and apologises for nothing: the deadline was
 // not missed, it was delegated — to Future Me, who has now gone
 // bankrupt. The oldest procrastination trick in the book, told as a
@@ -24,8 +27,12 @@ const OUTPUT_PATH = "/output/entry.txt";
 const ENTRY_LINE =
   "I didn't miss the deadline — I outsourced it to Future Me, and Future Me just filed for bankruptcy.";
 
+function countChars(line: string): number {
+  return [...line].length;
+}
+
 function checkLength(line: string): number {
-  const chars = [...line].length;
+  const chars = countChars(line);
   if (chars < MIN_CHARS || chars > MAX_CHARS) {
     throw new Error(
       `entry must be ${MIN_CHARS}-${MAX_CHARS} characters, got ${chars}`,
@@ -55,6 +62,7 @@ function validateEntry(line: string): number {
 }
 
 // Write the validated line to the output file, creating its directory.
+// No trailing newline: the file must contain exactly the entry line.
 function writeEntry(line: string): number {
   const chars = validateEntry(line);
   mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
